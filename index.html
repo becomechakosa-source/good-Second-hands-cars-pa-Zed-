@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Good Second Hands Cars Pa Zed | Find Your Next Car</title>
+<style>
+:root{--red:#e32636;--dark:#111;--ink:#202124;--muted:#697078;--bg:#f4f5f7;--white:#fff;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#101010;color:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0003}
+.top{max-width:1150px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:.4px;font-size:18px}.brand span{color:var(--red)}
+nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{color:#eee;text-decoration:none;font-size:13px;font-weight:bold}
+.btn{border:0;border-radius:8px;padding:12px 15px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
+.red{background:var(--red);color:white}.dark{background:#202124;color:white}.light{background:#eee;color:#222}.green{background:#16834a;color:white}.outline{border:1px solid #ddd;background:white;color:#222}
+.hero{background:linear-gradient(110deg,#080808ed,#151515b8),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;color:white;padding:70px 20px}
+.hero-inner{max-width:1100px;margin:auto}.eyebrow{color:#ff6874;font-weight:bold;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.04;max-width:650px;margin:14px 0}.hero p{color:#e1e1e1;max-width:550px;line-height:1.6}
+.wrap{max-width:1100px;margin:auto;padding:28px 18px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.section-head h2{margin:0;font-size:26px}.muted{color:var(--muted);font-size:14px}
+.searchbar{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:9px;margin:20px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d6d9dd;border-radius:8px;font:inherit;background:white;color:#222}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.car{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 14px #1110000d;border:1px solid #eceef0}
+.car img{width:100%;height:190px;object-fit:cover;background:#ddd}.car-body{padding:15px}.car h3{margin:0 0 7px;font-size:19px}.price{font-size:20px;color:var(--red);font-weight:900;margin:10px 0}.specs{font-size:13px;color:#626970;line-height:1.7}.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;background:#e4f5eb;color:#176a3d}.status.sold{background:#ffe5e7;color:#a41d2b}.actions{display:flex;gap:8px;margin-top:13px}.actions .btn{flex:1;padding:10px 7px;font-size:12px}
+.empty{background:white;padding:35px;text-align:center;border-radius:12px;color:var(--muted);grid-column:1/-1}
+.contact{background:#151515;color:white;border-radius:15px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.contact p{color:#ccc;line-height:1.5}.contact-buttons{display:flex;gap:9px;flex-wrap:wrap}
+footer{background:#0e0e0e;color:#aaa;padding:24px 18px;text-align:center;font-size:13px;margin-top:35px}
+.admin{background:white;border:1px solid #e5e5e5;border-radius:13px;padding:20px;margin-top:25px}.admin h2{margin-top:0}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-grid .full{grid-column:1/-1}.hidden{display:none!important}.admin-list{margin-top:18px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eee;font-size:14px}
+.note{font-size:12px;color:#777;line-height:1.5}.modal{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{background:white;border-radius:14px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:18px}.modal-box img{width:100%;max-height:300px;object-fit:contain;background:#eee}.modal-head{display:flex;justify-content:space-between;align-items:center}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.searchbar{grid-template-columns:1fr 1fr}.searchbar input{grid-column:1/-1}.top{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:55px 18px}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.car img{height:210px}.admin-grid{grid-template-columns:1fr}.admin-grid .full{grid-column:auto}.contact-buttons{width:100%}.contact-buttons .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand">GOOD SECOND HANDS CARS <span>PA ZED</span></div>
+  <nav><a href="#home">HOME</a><a href="#cars">AVAILABLE CARS</a><a href="#contact">CONTACT</a><a href="#admin">ADMIN</a></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner">
+  <div class="eyebrow">YOUR TRUSTED CAR CONNECTION IN ZAMBIA</div>
+  <h1>Find Your Next Car With Us.</h1>
+  <p>Explore second-hand vehicles, check the details and contact us directly. Arrange a viewing, inspect the vehicle and meet in person.</p>
+  <a class="btn red" href="#cars">EXPLORE AVAILABLE CARS →</a>
+</div></section>
+
+<section class="wrap" id="cars">
+  <div class="section-head"><div><div class="eyebrow">OUR LISTINGS</div><h2>Available Vehicles</h2><div class="muted">Browse vehicles and contact us for more information.</div></div><span class="muted" id="count"></span></div>
+  <div class="searchbar">
+    <input id="search" placeholder="Search make, model or keyword..." oninput="renderCars()">
+    <select id="makeFilter" onchange="renderCars()"><option value="">All makes</option></select>
+    <select id="sortFilter" onchange="renderCars()"><option value="new">Recently added</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+    <button class="btn dark" onclick="clearFilters()">Clear</button>
+  </div>
+  <div class="cards" id="carList"></div>
+</section>
+
+<section class="wrap" id="contact"><div class="contact">
+  <div><div class="eyebrow">LET'S TALK</div><h2>Found a car you like?</h2><p>Call us or send a WhatsApp message. We'll help you arrange a viewing and meet in person.</p></div>
+  <div class="contact-buttons">
+    <a class="btn green" href="tel:0979871703">📞 MTN Call</a>
+    <a class="btn red" href="tel:0761616171">📞 Airtel Call</a>
+    <a class="btn green" href="https://wa.me/260979871703" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn light" href="mailto:ngambibrian997@gmail.com">Email</a>
+  </div>
+</div></section>
+
+<section class="wrap" id="admin">
+ <div class="admin">
+  <div class="section-head"><div><div class="eyebrow">PRIVATE MANAGEMENT AREA</div><h2>Admin Dashboard</h2><div class="muted">Sign in to add, edit or remove vehicle listings.</div></div></div>
+  <div id="loginArea">
+   <label for="adminPass">Admin password</label>
+   <div style="display:flex;gap:8px;margin-top:7px"><input id="adminPass" type="password" placeholder="Enter admin password"><button class="btn red" onclick="login()">Login</button></div>
+   <p class="note">First-time demo password: <b>CarsPaZed2026</b>. Change it after signing in. This simple one-file version is suitable for a prototype; it does not provide secure online admin authentication.</p>
+  </div>
+  <div id="dashboard" class="hidden">
+   <div class="section-head"><h3 id="formTitle">Add a vehicle</h3><button class="btn light" onclick="logout()">Log out</button></div>
+   <form id="carForm" class="admin-grid">
+    <input id="carId" type="hidden">
+    <div><label>Car make *</label><input id="make" required placeholder="e.g. Toyota"></div>
+    <div><label>Model *</label><input id="model" required placeholder="e.g. Corolla"></div>
+    <div><label>Year *</label><input id="year" required type="number" min="1950" max="2035" placeholder="e.g. 2015"></div>
+    <div><label>Price (ZMW) *</label><input id="price" required type="number" min="0" placeholder="e.g. 95000"></div>
+    <div><label>Transmission</label><select id="transmission"><option>Automatic</option><option>Manual</option><option>Other</option></select></div>
+    <div><label>Fuel type</label><select id="fuel"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option><option>Other</option></select></div>
+    <div><label>Mileage</label><input id="mileage" placeholder="e.g. 120,000 km"></div>
+    <div><label>Location</label><input id="location" placeholder="e.g. Lusaka"></div>
+    <div><label>Status</label><select id="status"><option>Available</option><option>Sold</option></select></div>
+    <div><label>Vehicle photo *</label><input id="photo" type="file" accept="image/*"></div>
+    <div class="full"><label>Description</label><textarea id="description" rows="4" placeholder="Describe the vehicle's condition, features and other details..."></textarea></div>
+    <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" type="submit">Save vehicle</button><button class="btn light" type="button" onclick="resetForm()">Clear form</button></div>
+   </form>
+   <p class="note">Photos and listings are saved in this browser on this device. Keep photo sizes small. Clearing browser data or changing devices may remove listings. This prototype does not yet sync listings to the internet.</p>
+   <div class="admin-list"><h3>Manage listings</h3><div id="manageList"></div></div>
+   <hr style="border:0;border-top:1px solid #eee;margin:22px 0">
+   <h3>Change admin password</h3>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newPass" type="password" placeholder="New password"><button class="btn dark" onclick="changePassword()">Update password</button></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><b>GOOD SECOND HANDS CARS PA ZED</b><br>Helping you find second-hand vehicles in Zambia.<br><br>MTN: 0979871703 · Airtel: 0761616171<br>WhatsApp: 0979871703 · Email: ngambibrian997@gmail.com<br><br>© <span id="yearNow"></span> Good Second Hands Cars Pa Zed. All rights reserved.</footer>
+
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()"><div class="modal-box">
+ <div class="modal-head"><h2 id="detailTitle">Vehicle details</h2><button class="btn light" onclick="closeModal()">✕</button></div>
+ <img id="detailPhoto" alt="Vehicle photo"><div id="detailInfo"></div>
+ <div class="actions"><a id="detailWhatsApp" class="btn green" target="_blank" rel="noopener">WhatsApp enquiry</a><a class="btn dark" href="tel:0979871703">Call MTN</a><a class="btn red" href="tel:0761616171">Call Airtel</a></div>
+</div></div>
+<script>
+const KEY='gshcpz_cars_v1', PASSKEY='gshcpz_admin_password';
+let cars=JSON.parse(localStorage.getItem(KEY)||'[]');
+let adminPassword=localStorage.getItem(PASSKEY)||'CarsPaZed2026';
+let loggedIn=false;
+
+function saveCars(){try{localStorage.setItem(KEY,JSON.stringify(cars));return true}catch(e){alert('Storage is full. Please use smaller photos (try below 500 KB each) or remove old listings.');return false}}
+function money(n){return 'K'+Number(n||0).toLocaleString('en-ZM')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderCars(){
+ const q=document.getElementById('search').value.toLowerCase(),make=document.getElementById('makeFilter').value,sort=document.getElementById('sortFilter').value;
+ let list=cars.filter(c=>(c.make+' '+c.model+' '+c.year+' '+c.description+' '+c.location).toLowerCase().includes(q)&&(!make||c.make===make));
+ if(sort==='low')list.sort((a,b)=>a.price-b.price);else if(sort==='high')list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>b.created-a.created);
+ document.getElementById('count').textContent=list.length+' vehicle(s)';
+ const el=document.getElementById('carList');
+ if(!list.length){el.innerHTML='<div class="empty"><h3>No vehicles listed yet</h3><p>New vehicles will appear here when they are added.</p></div>'}
+ else el.innerHTML=list.map(c=>`<article class="car">
+ <img src="${c.photo}" alt="${esc(c.make+' '+c.model)}" loading="lazy">
+ <div class="car-body"><span class="status ${c.status==='Sold'?'sold':''}">${esc(c.status)}</span>
+ <h3>${esc(c.make)} ${esc(c.model)}</h3><div class="specs">${esc(c.year)} · ${esc(c.transmission)} · ${esc(c.fuel)}<br>${esc(c.mileage||'Mileage not specified')} · ${esc(c.location||'Location on enquiry')}</div>
+ <div class="price">${money(c.price)}</div><button class="btn dark" style="width:100%" onclick="showDetails('${c.id}')">View details & contact</button></div></article>`).join('');
+ const makes=[...new Set(cars.map(c=>c.make))].sort(),sel=document.getElementById('makeFilter').value;
+ document.getElementById('makeFilter').innerHTML='<option value="">All makes</option>'+makes.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+ document.getElementById('makeFilter').value=makes.includes(sel)?sel:'';
+ renderManage();
+}
+function clearFilters(){document.getElementById('search').value='';document.getElementById('makeFilter').value='';document.getElementById('sortFilter').value='new';renderCars()}
+function showDetails(id){
+ const c=cars.find(x=>x.id===id);if(!c)return;
+ document.getElementById('detailTitle').textContent=c.make+' '+c.model;
+ document.getElementById('detailPhoto').src=c.photo;
+ document.getElementById('detailInfo').innerHTML=`<h2 style="color:#e32636">${money(c.price)}</h2><p><b>Status:</b> ${esc(c.status)}</p><p><b>Year:</b> ${esc(c.year)}<br><b>Transmission:</b> ${esc(c.transmission)}<br><b>Fuel:</b> ${esc(c.fuel)}<br><b>Mileage:</b> ${esc(c.mileage||'Not specified')}<br><b>Location:</b> ${esc(c.location||'Please enquire')}</p><p>${esc(c.description||'Contact us for more information about this vehicle.')}</p>`;
+ document.getElementById('detailWhatsApp').href='https://wa.me/260979871703?text='+encodeURIComponent('Hello, I am interested in the '+c.year+' '+c.make+' '+c.model+' listed for '+money(c.price)+'. Is it still available?');
+ document.getElementById('detailModal').classList.add('show');
+}
+function closeModal(){document.getElementById('detailModal').classList.remove('show')}
+function login(){if(document.getElementById('adminPass').value===adminPassword){loggedIn=true;document.getElementById('loginArea').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');renderManage()}else alert('Incorrect password. Please try again.')}
+function logout(){loggedIn=false;document.getElementById('loginArea').classList.remove('hidden');document.getElementById('dashboard').classList.add('hidden');document.getElementById('adminPass').value=''}
+function changePassword(){const p=document.getElementById('newPass').value;if(p.length<8){alert('Use at least 8 characters.');return}adminPassword=p;localStorage.setItem(PASSKEY,p);document.getElementById('newPass').value='';alert('Password updated on this device.')}
+function resetForm(){document.getElementById('carForm').reset();document.getElementById('carId').value='';document.getElementById('formTitle').textContent='Add a vehicle'}
+function renderManage(){if(!loggedIn)return;const el=document.getElementById('manageList');if(!cars.length){el.innerHTML='<p class="muted">No listings to manage yet.</p>';return}el.innerHTML=cars.map(c=>`<div class="admin-row"><div><b>${esc(c.make)} ${esc(c.model)}</b><br><span class="muted">${money(c.price)} · ${esc(c.status)}</span></div><div style="display:flex;gap:6px"><button class="btn light" onclick="editCar('${c.id}')">Edit</button><button class="btn red" onclick="deleteCar('${c.id}')">Delete</button></div></div>`).join('')}
+function editCar(id){const c=cars.find(x=>x.id===id);if(!c)return;['make','model','year','price','transmission','fuel','mileage','location','status','description'].forEach(k=>document.getElementById(k).value=c[k]??'');document.getElementById('carId').value=id;document.getElementById('formTitle').textContent='Edit vehicle';document.getElementById('carForm').scrollIntoView({behavior:'smooth'})}
+function deleteCar(id){if(!confirm('Delete this vehicle listing?'))return;cars=cars.filter(c=>c.id!==id);saveCars();renderCars()}
+document.getElementById('carForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!loggedIn)return;
+ const id=document.getElementById('carId').value,old=cars.find(c=>c.id===id);
+ const file=document.getElementById('photo').files[0];
+ let photo=old?.photo||'';
+ if(file){if(file.size>900*1024){alert('This photo is too large for this simple version. Please resize/compress it to under 900 KB.');return}
+ photo=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+ if(!photo){alert('Please select a vehicle photo.');return}
+ const c={id:id||String(Date.now()),make:make.value.trim(),model:model.value.trim(),year:year.value,price:Number(price.value),transmission:transmission.value,fuel:fuel.value,mileage:mileage.value,location:location.value,status:status.value,description:description.value,photo,created:old?.created||Date.now()};
+ if(id)cars=cars.map(x=>x.id===id?c:x);else cars.push(c);
+ if(saveCars()){resetForm();renderCars();alert('Vehicle listing saved on this device.')}
+});
+document.getElementById('yearNow').textContent=new Date().getFullYear();
+renderCars();
+</script>
+</body>
+</html>
