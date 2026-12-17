@@ -26,7 +26,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #d6d9dd;border-ra
 .contact{background:#151515;color:white;border-radius:15px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.contact p{color:#ccc;line-height:1.5}.contact-buttons{display:flex;gap:9px;flex-wrap:wrap}
 footer{background:#0e0e0e;color:#aaa;padding:24px 18px;text-align:center;font-size:13px;margin-top:35px}
 .admin{background:white;border:1px solid #e5e5e5;border-radius:13px;padding:20px;margin-top:25px}.admin h2{margin-top:0}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-grid .full{grid-column:1/-1}.hidden{display:none!important}.admin-list{margin-top:18px}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #eee;font-size:14px}
-.note{font-size:12px;color:#777;line-height:1.5}.modal{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{background:white;border-radius:14px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:18px}.modal-box img{width:100%;max-height:300px;object-fit:contain;background:#eee}.modal-head{display:flex;justify-content:space-between;align-items:center}
+.note{font-size:12px;color:#777;line-height:1.5}.modal{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{background:white;border-radius:14px;max-width:650px;width:100%;max-height:90vh;overflow:auto;padding:18px}.modal-box img{width:100%;max-height:360px;object-fit:contain;background:#eee}.gallery-thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.gallery-thumbs button{border:2px solid transparent;padding:2px;border-radius:8px;background:white;flex:0 0 76px}.gallery-thumbs button.active{border-color:var(--red)}.gallery-thumbs img{width:68px;height:55px;object-fit:cover;border-radius:5px}.photo-help{font-size:12px;color:#777;line-height:1.5;margin-top:6px}.modal-head{display:flex;justify-content:space-between;align-items:center}
 @media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.searchbar{grid-template-columns:1fr 1fr}.searchbar input{grid-column:1/-1}.top{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding:55px 18px}}
 @media(max-width:480px){.cards{grid-template-columns:1fr}.car img{height:210px}.admin-grid{grid-template-columns:1fr}.admin-grid .full{grid-column:auto}.contact-buttons{width:100%}.contact-buttons .btn{flex:1}}
 </style>
@@ -92,7 +92,7 @@ footer{background:#0e0e0e;color:#aaa;padding:24px 18px;text-align:center;font-si
     <div><label>Mileage (km)</label><input id="mileage" inputmode="numeric" placeholder="e.g. 120,000 km"></div>
     <div><label>Location</label><input id="location" placeholder="e.g. Lusaka"></div>
     <div><label>Status</label><select id="status"><option value="available">Available</option><option value="sold">Sold</option><option value="draft">Draft (hidden)</option></select></div>
-    <div><label>Vehicle photo <span id="photoRequirement">*</span></label><input id="photo" type="file" accept="image/*"></div>
+    <div class="full"><label>Vehicle photos <span id="photoRequirement">*</span></label><input id="photo" type="file" accept="image/*" multiple><div class="photo-help" id="photoHelp">Select up to 8 photos at once. Choose front, back, both sides and interior views. Each photo must be under 8 MB.</div></div>
     <div class="full"><label>Description</label><textarea id="description" rows="4" placeholder="Describe the vehicle's condition, features and other details..."></textarea></div>
     <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn red" id="saveButton" type="submit">Save vehicle</button><button class="btn light" type="button" onclick="resetForm()">Clear form</button></div>
    </form>
@@ -107,7 +107,7 @@ footer{background:#0e0e0e;color:#aaa;padding:24px 18px;text-align:center;font-si
 
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()"><div class="modal-box">
  <div class="modal-head"><h2 id="detailTitle">Vehicle details</h2><button class="btn light" onclick="closeModal()">✕</button></div>
- <img id="detailPhoto" alt="Vehicle photo"><div id="detailInfo"></div>
+ <img id="detailPhoto" alt="Vehicle photo"><div class="gallery-thumbs" id="detailGallery"></div><div id="detailInfo"></div>
  <div class="actions"><a id="detailWhatsApp" class="btn green" target="_blank" rel="noopener">WhatsApp enquiry</a><a class="btn dark" href="tel:0979871703">Call MTN</a><a class="btn red" href="tel:0761616171">Call Airtel</a></div>
 </div></div>
 <script>
@@ -118,12 +118,13 @@ const ADMIN_EMAIL='ngambibrian997@gmail.com';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let cars=[];
 let loggedIn=false;
+let currentDetailPhotos=[];
 
 function byId(id){return document.getElementById(id)}
 function money(n){return 'K'+Number(n||0).toLocaleString('en-ZM')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function mileageText(n){return n===null||n===undefined||n===''?'Mileage not specified':Number(n).toLocaleString('en-ZM')+' km'}
-function toCar(row){return {id:String(row.id),make:row.make,model:row.model,year:row.year,price:Number(row.price),transmission:row.transmission||'',fuel:row.fuel_type||'',mileage:row.mileage,location:row.location||'',status:row.status,description:row.description||'',photo:(row.image_urls&&row.image_urls[0])||'',created:row.created_at?new Date(row.created_at).getTime():0}}
+function toCar(row){const photos=Array.isArray(row.image_urls)?row.image_urls.filter(Boolean):[];return {id:String(row.id),make:row.make,model:row.model,year:row.year,price:Number(row.price),transmission:row.transmission||'',fuel:row.fuel_type||'',mileage:row.mileage,location:row.location||'',status:row.status,description:row.description||'',photos,photo:photos[0]||'',created:row.created_at?new Date(row.created_at).getTime():0}}
 function setMessage(message,isError=false){byId('adminMessage').textContent=message;byId('adminMessage').style.color=isError?'#b42318':'#16834a'}
 
 async function loadCars(){
@@ -148,7 +149,7 @@ function renderCars(){
  else el.innerHTML=list.map(c=>`<article class="car">
  <img src="${esc(c.photo)}" alt="${esc(c.make+' '+c.model)}" loading="lazy">
  <div class="car-body"><span class="status">Available</span>
- <h3>${esc(c.make)} ${esc(c.model)}</h3><div class="specs">${esc(c.year)} · ${esc(c.transmission)} · ${esc(c.fuel)}<br>${esc(mileageText(c.mileage))} · ${esc(c.location||'Location on enquiry')}</div>
+ <h3>${esc(c.make)} ${esc(c.model)}</h3><div class="specs">${esc(c.year)} · ${esc(c.transmission)} · ${esc(c.fuel)}<br>${esc(mileageText(c.mileage))} · ${esc(c.location||'Location on enquiry')}<br>📷 ${(c.photos||[]).length} photo(s)</div>
  <div class="price">${money(c.price)}</div><button class="btn dark" style="width:100%" onclick="showDetails('${esc(c.id)}')">View details & contact</button></div></article>`).join('');
  const makes=[...new Set(cars.filter(c=>c.status==='available').map(c=>c.make))].sort(),sel=byId('makeFilter').value;
  byId('makeFilter').innerHTML='<option value="">All makes</option>'+makes.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
@@ -158,10 +159,16 @@ function clearFilters(){byId('search').value='';byId('makeFilter').value='';byId
 function showDetails(id){
  const c=cars.find(x=>x.id===id);if(!c)return;
  byId('detailTitle').textContent=c.make+' '+c.model;
- byId('detailPhoto').src=c.photo;
+ const photos=(c.photos&&c.photos.length)?c.photos:[c.photo].filter(Boolean);
+ setDetailPhoto(photos[0]||'',photos);
  byId('detailInfo').innerHTML=`<h2 style="color:#e32636">${money(c.price)}</h2><p><b>Status:</b> Available</p><p><b>Year:</b> ${esc(c.year)}<br><b>Transmission:</b> ${esc(c.transmission)}<br><b>Fuel:</b> ${esc(c.fuel)}<br><b>Mileage:</b> ${esc(mileageText(c.mileage))}<br><b>Location:</b> ${esc(c.location||'Please enquire')}</p><p>${esc(c.description||'Contact us for more information about this vehicle.')}</p>`;
  byId('detailWhatsApp').href='https://wa.me/260979871703?text='+encodeURIComponent('Hello, I am interested in the '+c.year+' '+c.make+' '+c.model+' listed for '+money(c.price)+'. Is it still available?');
  byId('detailModal').classList.add('show');
+}
+function setDetailPhoto(url,photos){
+ byId('detailPhoto').src=url;
+ byId('detailGallery').innerHTML=(photos||[]).map((p,i)=>`<button type="button" class="${p===url?'active':''}" onclick="setDetailPhoto('${esc(p)}',currentDetailPhotos)" aria-label="View photo ${i+1}"><img src="${esc(p)}" alt="Vehicle photo ${i+1}"></button>`).join('');
+ currentDetailPhotos=photos||[];
 }
 function closeModal(){byId('detailModal').classList.remove('show')}
 
@@ -179,7 +186,7 @@ async function login(event){
 async function logout(){
  await db.auth.signOut();loggedIn=false;byId('loginArea').classList.remove('hidden');byId('dashboard').classList.add('hidden');byId('adminPass').value='';setMessage('You have logged out.');await loadCars();
 }
-function resetForm(){byId('carForm').reset();byId('carId').value='';byId('formTitle').textContent='Add a vehicle';byId('photoRequirement').textContent='*'}
+function resetForm(){byId('carForm').reset();byId('carId').value='';byId('formTitle').textContent='Add a vehicle';byId('photoRequirement').textContent='*';byId('photoHelp').textContent='Select up to 8 photos at once. Choose front, back, both sides and interior views. Each photo must be under 8 MB.'}
 function renderManage(){
  if(!loggedIn)return;const el=byId('manageList');
  if(!cars.length){el.innerHTML='<p class="muted">No listings to manage yet.</p>';return}
@@ -188,7 +195,7 @@ function renderManage(){
 function editCar(id){
  const c=cars.find(x=>x.id===id);if(!c)return;
  byId('make').value=c.make;byId('model').value=c.model;byId('year').value=c.year;byId('price').value=c.price;byId('transmission').value=c.transmission;byId('fuel').value=c.fuel;byId('mileage').value=c.mileage??'';byId('location').value=c.location;byId('status').value=c.status;byId('description').value=c.description;
- byId('carId').value=id;byId('formTitle').textContent='Edit vehicle';byId('photoRequirement').textContent='(choose a new photo only if replacing the current one)';byId('carForm').scrollIntoView({behavior:'smooth'});
+ byId('carId').value=id;byId('formTitle').textContent='Edit vehicle';byId('photoRequirement').textContent='(optional: add more photos)';byId('photoHelp').textContent='Existing photos will be kept. Any new photos you select will be added to the gallery. Maximum 8 photos per vehicle.';byId('carForm').scrollIntoView({behavior:'smooth'});
 }
 async function deleteCar(id){
  if(!confirm('Delete this vehicle listing?'))return;
@@ -206,12 +213,17 @@ async function uploadPhoto(file){
 }
 async function saveCar(event){
  event.preventDefault();if(!loggedIn)return;
- const id=byId('carId').value,old=cars.find(c=>c.id===id),file=byId('photo').files[0];
- if(file&&file.size>8*1024*1024){setMessage('Photo is too large. Please choose an image under 8 MB.',true);return}
- if(!old&&!file){setMessage('Please select a vehicle photo.',true);return}
- byId('saveButton').disabled=true;byId('saveButton').textContent='Saving...';
+ const id=byId('carId').value,old=cars.find(c=>c.id===id),files=Array.from(byId('photo').files||[]);
+ const oldPhotos=old?.photos?.length?old.photos:(old?.photo?[old.photo]:[]);
+ if(files.length>8){setMessage('Please select no more than 8 photos for one vehicle.',true);return}
+ if(oldPhotos.length+files.length>8){setMessage('This vehicle already has '+oldPhotos.length+' photo(s). You can add only '+(8-oldPhotos.length)+' more. Maximum is 8 photos per vehicle.',true);return}
+ const tooLarge=files.find(f=>f.size>8*1024*1024);
+ if(tooLarge){setMessage('One of your photos is over 8 MB. Please choose smaller photos.',true);return}
+ if(!old&&!files.length){setMessage('Please select at least one vehicle photo.',true);return}
+ byId('saveButton').disabled=true;byId('saveButton').textContent='Uploading photos...';
  try{
-  let photo=old?.photo||'';if(file)photo=await uploadPhoto(file);
+  const uploaded=await Promise.all(files.map(uploadPhoto));
+  const allPhotos=[...oldPhotos,...uploaded];
   const mileageDigits=byId('mileage').value.replace(/[^0-9]/g,'');
   const record={
    make:byId('make').value.trim(),model:byId('model').value.trim(),
@@ -219,13 +231,14 @@ async function saveCar(event){
    transmission:byId('transmission').value,fuel_type:byId('fuel').value,
    mileage:mileageDigits?Number(mileageDigits):null,
    location:byId('location').value.trim(),status:byId('status').value,
-   description:byId('description').value.trim(),image_urls:[photo]
+   description:byId('description').value.trim(),image_urls:allPhotos
   };
+  byId('saveButton').textContent='Saving listing...';
   let result;
   if(id)result=await db.from('cars').update(record).eq('id',Number(id));
   else result=await db.from('cars').insert(record);
   if(result.error)throw result.error;
-  resetForm();setMessage('Vehicle listing saved successfully online.');await loadAdminCars();
+  resetForm();setMessage('Vehicle listing and '+allPhotos.length+' photo(s) saved successfully online.');await loadAdminCars();
  }catch(error){console.error(error);setMessage('Could not save listing: '+(error.message||'Unknown error'),true)}
  finally{byId('saveButton').disabled=false;byId('saveButton').textContent='Save vehicle'}
 }
